@@ -1,0 +1,73 @@
+[
+  {
+    "description": "$ref prevents a sibling $id from changing the base uri",
+    "schema": {
+      "$id": "http://localhost:1234/sibling_id/base/",
+      "definitions": {
+        "foo": {
+          "$id": "http://localhost:1234/sibling_id/foo.json",
+          "type": "string"
+        },
+        "base_foo": {
+          "$id": "foo.json",
+          "type": "number"
+        }
+      },
+      "allOf": [
+        {
+          "$id": "http://localhost:1234/sibling_id/",
+          "$ref": "foo.json"
+        }
+      ]
+    },
+    "tests": [
+      {
+        "description": "$ref resolves to /definitions/base_foo, data does not validate",
+        "data": "a",
+        "valid": false
+      },
+      {
+        "description": "$ref resolves to /definitions/base_foo, data validates",
+        "data": 1,
+        "valid": true
+      }
+    ]
+  },
+  {
+    "description": "URN ref with nested pointer ref",
+    "schema": {
+      "allOf": [
+        {
+          "$ref": "urn:uuid:deadbeef-4321-ffff-ffff-1234feebdaed"
+        }
+      ],
+      "definitions": {
+        "foo": {
+          "$id": "urn:uuid:deadbeef-4321-ffff-ffff-1234feebdaed",
+          "definitions": {
+            "bar": {
+              "type": "string"
+            }
+          },
+          "allOf": [
+            {
+              "$ref": "#/definitions/bar"
+            }
+          ]
+        }
+      }
+    },
+    "tests": [
+      {
+        "description": "a string is valid",
+        "data": "bar",
+        "valid": true
+      },
+      {
+        "description": "a non-string is invalid",
+        "data": 12,
+        "valid": false
+      }
+    ]
+  }
+]

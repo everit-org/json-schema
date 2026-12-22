@@ -1,0 +1,92 @@
+[
+  {
+    "description": "$ref prevents a sibling id from changing the base uri",
+    "schema": {
+      "id": "http://localhost:1234/sibling_id/base/",
+      "definitions": {
+        "foo": {
+          "id": "http://localhost:1234/sibling_id/foo.json",
+          "type": "string"
+        },
+        "base_foo": {
+          "id": "foo.json",
+          "type": "number"
+        }
+      },
+      "properties": {
+        "foo": {
+          "id": "http://localhost:1234/sibling_id/",
+          "$ref": "foo.json"
+        }
+      }
+    },
+    "tests": [
+      {
+        "description": "$ref resolves to /definitions/base_foo, data does not validate",
+        "data": {
+          "foo": "a"
+        },
+        "valid": false
+      },
+      {
+        "description": "$ref resolves to /definitions/base_foo, data validates",
+        "data": {
+          "foo": 1
+        },
+        "valid": true
+      }
+    ]
+  },
+  {
+    "description": "relative refs with absolute uris and defs (id)",
+    "schema": {
+      "id": "http://example.com/schema-refs-absolute-uris-defs1.json",
+      "properties": {
+        "foo": {
+          "id": "http://example.com/schema-refs-absolute-uris-defs2.json",
+          "definitions": {
+            "inner": {
+              "properties": {
+                "bar": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "allOf": [
+            {
+              "$ref": "#/definitions/inner"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "schema-refs-absolute-uris-defs2.json"
+        }
+      ]
+    },
+    "tests": [
+      {
+        "description": "invalid on inner field",
+        "data": {
+          "foo": {
+            "bar": 1
+          },
+          "bar": "a"
+        },
+        "valid": false
+      },
+      {
+        "description": "valid on both fields",
+        "data": {
+          "foo": {
+            "bar": "a"
+          },
+          "bar": "a"
+        },
+        "valid": true
+      }
+    ]
+  }
+]

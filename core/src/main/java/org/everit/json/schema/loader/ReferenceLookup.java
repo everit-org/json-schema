@@ -140,7 +140,12 @@ class ReferenceLookup {
             return createReferenceSchema(relPointerString, absPointerString, rawInternalReferenced);
         }
         if (isSameDocumentRef(relPointerString)) {
-            return performQueryEvaluation(relPointerString, JsonPointerEvaluator.forDocument(ls.rootSchemaJson(), relPointerString));
+            JsonObject resourceRoot = isSameDocumentRef(absPointerString) ? null
+                    : lookupObjById(ls.rootSchemaJson, withoutFragment(absPointerString).toString());
+            if (resourceRoot == null) {
+                resourceRoot = ls.rootSchemaJson();
+            }
+            return performQueryEvaluation(relPointerString, JsonPointerEvaluator.forDocument(resourceRoot, relPointerString));
         }
         JsonPointerEvaluator pointer = createPointerEvaluator(absPointerString);
         ReferenceKnot knot = new ReferenceKnot();

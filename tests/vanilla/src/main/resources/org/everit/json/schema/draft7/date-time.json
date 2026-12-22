@@ -9,6 +9,16 @@
                 "valid": true
             },
             {
+                "description": "lowercase separators",
+                "data": "1963-06-19t08:30:06.283185z",
+                "valid": true
+            },
+            {
+                "description": "more than nine fractional second digits",
+                "data": "1985-04-12T00:59:59.999999999999999Z",
+                "valid": true
+            },
+            {
                 "description": "an invalid date-time string",
                 "data": "06/19/1963 08:30:06 PST",
                 "valid": false

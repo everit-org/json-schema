@@ -28,7 +28,7 @@ class LoadingState {
         if (childJson instanceof Map) {
             Map<String, Object> child = (Map<String, Object>) childJson;
             Object childId = child.get(idKeyword);
-            if (childId instanceof String) {
+            if (childId instanceof String && !child.containsKey("$ref")) {
                 return ReferenceResolver.resolve(parentScopeId, (String) childId);
             }
         }

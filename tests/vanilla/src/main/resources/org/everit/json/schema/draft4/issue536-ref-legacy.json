@@ -1,0 +1,37 @@
+[
+  {
+    "description": "empty tokens in $ref json-pointer",
+    "schema": {
+      "definitions": {
+        "": {
+          "definitions": {
+            "": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "properties": {
+        "foo": {
+          "$ref": "#/definitions//definitions/"
+        }
+      }
+    },
+    "tests": [
+      {
+        "description": "number is valid",
+        "data": {
+          "foo": 1
+        },
+        "valid": true
+      },
+      {
+        "description": "non-number is invalid",
+        "data": {
+          "foo": "a"
+        },
+        "valid": false
+      }
+    ]
+  }
+]
