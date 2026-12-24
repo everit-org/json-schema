@@ -23,7 +23,7 @@ jobs:
         uses: actions/setup-java@v6.1.0
         with:
           distribution: temurin
-          java-version: '8'
+          java-version: '21'
           cache: maven
           server-id: central
           server-username: MAVEN_USERNAME
