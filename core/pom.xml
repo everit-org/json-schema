@@ -18,8 +18,8 @@
 -->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
-    <groupId>org.everit.json</groupId>
-    <artifactId>org.everit.json.schema</artifactId>
+    <groupId>com.github.erosb</groupId>
+    <artifactId>everit-json-schema</artifactId>
     <version>0.0.0-develop</version>
     <packaging>bundle</packaging>
     <properties>
@@ -29,8 +29,8 @@
         <maven.compiler.target>1.8</maven.compiler.target>
         <jacoco.version>0.8.6</jacoco.version>
     </properties>
-    <name>everit-org/json-schema</name>
-    <url>https://github.com/everit-org/json-schema</url>
+    <name>everit-json-schema</name>
+    <url>https://github.com/erosb/everit-json-schema</url>
     <description>Implementation of the JSON Schema Core Draft v4 specification built with the org.json API</description>
     <licenses>
         <license>
@@ -41,17 +41,14 @@
     </licenses>
     <developers>
         <developer>
-            <name>Everit Team</name>
+            <name>Bence Eros (erosb)</name>
+            <email>ebence88@gmail.com</email>
         </developer>
     </developers>
-    <organization>
-        <name>Everit Kft.</name>
-        <url>http://www.everit.org</url>
-    </organization>
     <scm>
-        <connection>scm:git:git://github.com/everit-org/json-schema.git</connection>
-        <developerConnection>scm:git:https://github.com/everit-org/json-schema.git</developerConnection>
-        <url>https://github.com/everit-org/json-schema</url>
+        <connection>scm:git:git://github.com/erosb/everit-json-schema.git</connection>
+        <developerConnection>scm:git:https://github.com/erosb/everit-json-schema.git</developerConnection>
+        <url>https://github.com/erosb/everit-json-schema</url>
     </scm>
     <build>
         <plugins>
@@ -179,14 +176,14 @@
                 </executions>
             </plugin>
             <plugin>
-                <groupId>org.sonatype.plugins</groupId>
-                <artifactId>nexus-staging-maven-plugin</artifactId>
-                <version>1.6.13</version>
+                <groupId>org.sonatype.central</groupId>
+                <artifactId>central-publishing-maven-plugin</artifactId>
+                <version>0.12.0</version>
                 <extensions>true</extensions>
                 <configuration>
-                    <serverId>ossrh</serverId>
-                    <nexusUrl>https://oss.sonatype.org/</nexusUrl>
-                    <autoReleaseAfterClose>true</autoReleaseAfterClose>
+                    <publishingServerId>central</publishingServerId>
+                    <autoPublish>true</autoPublish>
+                    <waitUntil>published</waitUntil>
                 </configuration>
             </plugin>
             <plugin>
@@ -209,6 +206,31 @@
                         <id>attach-javadocs</id>
                         <goals>
                             <goal>jar</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-release-plugin</artifactId>
+                <version>2.5.3</version>
+                <configuration>
+                    <autoVersionSubmodules>true</autoVersionSubmodules>
+                    <useReleaseProfile>false</useReleaseProfile>
+                    <releaseProfiles>release</releaseProfiles>
+                    <goals>deploy</goals>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-gpg-plugin</artifactId>
+                <version>1.5</version>
+                <executions>
+                    <execution>
+                        <id>sign-artifacts</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>sign</goal>
                         </goals>
                     </execution>
                 </executions>
@@ -281,7 +303,8 @@
         <dependency>
             <groupId>org.skyscreamer</groupId>
             <artifactId>jsonassert</artifactId>
-            <version>1.5.1</version> <!-- Use the latest version available -->
+            <version>1.5.1</version>
+            <!-- Use the latest version available -->
             <scope>test</scope>
         </dependency>
     </dependencies>
