@@ -7,6 +7,7 @@ class SubschemaRegistry {
 
     final Map<String, JsonObject> storage = new HashMap<>();
 
+    private final Map<String, JsonObject> absoluteIds = new HashMap<>();
 
     SubschemaRegistry(JsonValue rootJson) {
         collectObjectsWithId(rootJson);
@@ -16,9 +17,10 @@ class SubschemaRegistry {
         String idKeyword = val.ls.specVersion().idKeyword();
         if (val instanceof JsonObject) {
             JsonObject obj = (JsonObject) val;
-            if (obj.containsKey(idKeyword)
+            if (!obj.containsKey("$ref") && obj.containsKey(idKeyword)
                 && obj.require(idKeyword).typeOfValue() == String.class) {
                 storage.put(obj.require(idKeyword).requireString(), obj);
+                absoluteIds.put(obj.ls.id.toString(), obj);
             }
             for (String key : obj.keySet()) {
                 collectObjectsWithId(obj.require(key));
@@ -32,6 +34,7 @@ class SubschemaRegistry {
     }
 
     JsonObject getById(String id) {
-        return storage.get(id);
+        JsonObject absoluteMatch = absoluteIds.get(id);
+        return absoluteMatch == null ? storage.get(id) : absoluteMatch;
     }
 }

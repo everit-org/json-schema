@@ -156,7 +156,7 @@ class JsonPointerEvaluator {
         if (foundById != null) {
             return new QueryResult(document, foundById);
         }
-        String[] path = fragment.split("/");
+        String[] path = fragment.split("/", -1);
         if ((path[0] == null) || !path[0].startsWith("#")) {
             throw new IllegalArgumentException("JSON pointers must start with a '#'");
         }

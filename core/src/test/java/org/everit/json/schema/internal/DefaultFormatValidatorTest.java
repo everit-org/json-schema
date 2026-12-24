@@ -89,10 +89,8 @@ public class DefaultFormatValidatorTest {
     }
 
     @Test
-    public void dateTimeWithTenDigitsInSecFracFailure() {
-        assertFailure("2015-02-28T11:00:00.1234567890Z", new DateTimeFormatValidator(),
-                "[2015-02-28T11:00:00.1234567890Z] is not a valid date-time. " +
-                        "Expected [yyyy-MM-dd'T'HH:mm:ssZ, yyyy-MM-dd'T'HH:mm:ss.[0-9]{1,9}Z, yyyy-MM-dd'T'HH:mm:ss[+-]HH:mm, yyyy-MM-dd'T'HH:mm:ss.[0-9]{1,9}[+-]HH:mm]");
+    public void dateTimeWithTenDigitsInSecFracSuccess() {
+        assertSuccess("2015-02-28T11:00:00.1234567890Z", new DateTimeFormatValidator());
     }
 
     @Test

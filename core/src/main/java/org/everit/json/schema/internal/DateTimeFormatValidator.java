@@ -21,6 +21,26 @@ public class DateTimeFormatValidator implements FormatValidator {
             super(FORMATTER, FORMATS_ACCEPTED);
         }
 
+        @Override public Optional<String> validate(String subject) {
+            Optional<String> result = super.validate(subject);
+            if (!result.isPresent()) {
+                return result;
+            }
+            int dot = subject.indexOf('.');
+            if (dot < 0) {
+                return result;
+            }
+            int end = dot + 1;
+            while (end < subject.length() && subject.charAt(end) >= '0' && subject.charAt(end) <= '9') {
+                ++end;
+            }
+            if (end - dot <= 10) {
+                return result;
+            }
+            String trimmed = subject.substring(0, dot + 10) + subject.substring(end);
+            return super.validate(trimmed).isPresent() ? result : Optional.empty();
+        }
+
         @Override public String formatName() {
             return "date-time";
         }
@@ -36,6 +56,7 @@ public class DateTimeFormatValidator implements FormatValidator {
     private static final String PARTIAL_DATETIME_PATTERN = "yyyy-MM-dd'T'HH:mm:ss";
 
     private static final DateTimeFormatter FORMATTER = new DateTimeFormatterBuilder()
+            .parseCaseInsensitive()
             .appendPattern(PARTIAL_DATETIME_PATTERN)
             .appendOptional(SECONDS_FRACTION_FORMATTER)
             .appendPattern(TemporalFormatValidator.ZONE_OFFSET_PATTERN)

@@ -45,7 +45,11 @@ public final class ReferenceResolver {
             if (parentScope == null) {
                 return encounteredSegment;
             }
-            return new URI(parentScope).resolve(encounteredSegment).toString();
+            URI base = new URI(parentScope);
+            if (base.isOpaque() && encounteredSegment.startsWith("#")) {
+                return base.getScheme() + ":" + base.getRawSchemeSpecificPart() + encounteredSegment;
+            }
+            return base.resolve(encounteredSegment).toString();
         } catch (URISyntaxException e) {
             throw new RuntimeException(e);
         }
